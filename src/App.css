@@ -131,6 +131,19 @@ body {
   background-color: lightgray;
 }
 
+.shared-banner {
+  background-color: white;
+  border-radius: 10px;
+  margin: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.shared-banner button {
+  font: inherit;
+  margin-top: 6px;
+}
+
 .map-buttons {
   display: flex;
   justify-content: center;

@@ -9,7 +9,7 @@ const kofi = import.meta.env.VITE_KOFI_USERNAME;
 
 function MapPage() {
     const divRef = useRef(null);
-    const [levels, setLevels] = useLevels();
+    const { levels, setLevels, viewingShared, showMine, keepShared } = useLevels();
     const reset = () => {
       if (window.confirm('Clear your whole map? This can\'t be undone.')) setLevels({});
     };
@@ -35,6 +35,13 @@ function MapPage() {
     return (
         <section>
             <section className="Map-container">
+                {viewingShared && (
+                    <div className="shared-banner">
+                        You're looking at a map someone shared. Your own map is still saved.
+                        {' '}<button type="button" onClick={showMine}>Show my map</button>
+                        {' '}<button type="button" onClick={() => window.confirm('Replace your saved map with this one?') && keepShared()}>Make this my map</button>
+                    </div>
+                )}
                 <section className="Map-padding" ref={divRef}>
                     <Map levels={levels} setLevels={setLevels}/>
                 </section>
