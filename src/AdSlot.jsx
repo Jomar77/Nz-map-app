@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 
-const client = process.env.REACT_APP_ADSENSE_CLIENT;
-const slot = process.env.REACT_APP_ADSENSE_SLOT;
+const client = import.meta.env.VITE_ADSENSE_CLIENT;
+const slot = import.meta.env.VITE_ADSENSE_SLOT;
 export const adsOn = Boolean(client && slot);
 
 // Renders nothing, and loads nothing from Google, until both IDs are set at build time.
