@@ -1,7 +1,7 @@
-import React, {  useCallback, useRef } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { toJpeg } from 'html-to-image'
 import Map from "./Map"
-import { useLevels } from "../useLevels"
+import { shareUrl, useLevels } from "../useLevels"
 import AdSlot, { adsOn } from "../AdSlot"
 import ".././App.css"
 
@@ -10,6 +10,13 @@ const kofi = import.meta.env.VITE_KOFI_USERNAME;
 function MapPage() {
     const divRef = useRef(null);
     const { levels, setLevels, viewingShared, showMine, keepShared } = useLevels();
+    const [copied, setCopied] = useState(false);
+    const copyLink = () => {
+      const url = shareUrl(levels);
+      navigator.clipboard.writeText(url)
+        .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+        .catch(() => window.prompt('Copy this link to share your map:', url));
+    };
     const reset = () => {
       if (window.confirm('Clear your whole map? This can\'t be undone.')) setLevels({});
     };
@@ -47,6 +54,7 @@ function MapPage() {
                 </section>
                 <div className="map-buttons">
                     <button type="button" className="save-image-button" onClick={downloadJpg}>Save Image</button>
+                    <button type="button" className="save-image-button" onClick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>
                     <button type="button" className="save-image-button" onClick={reset}>Reset map</button>
                 </div>
             </section>

@@ -51,6 +51,7 @@ const NZMap = ({ levels, setLevels }: Props) => {
             <text x={56} y={31} fontSize={28}>{label}</text>
           </g>
         ))}
+        <text x={width - 40} y={height - 20} textAnchor="end" fontSize={24}>nz-map.jncrd.dev</text>
         {districts.map((d) => (
           <path
             key={d.id}

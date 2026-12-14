@@ -146,6 +146,7 @@ body {
 
 .map-buttons {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   margin-bottom: 20px;
