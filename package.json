@@ -10,9 +10,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm test && tsc && vite build",
     "preview": "vite preview",
-    "districts": "python3 scripts/build_districts.py"
+    "districts": "python3 scripts/build_districts.py",
+    "test": "node --experimental-strip-types --test \"test/*.test.ts\""
   },
   "type": "module",
   "devDependencies": {

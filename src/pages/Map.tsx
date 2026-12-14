@@ -1,5 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 import data from '../districts.json';
+import { total as scoreOf, type Levels } from '../levels';
 import '../App.css';
 
 type District = { id: string; name: string; d: string };
@@ -15,20 +16,21 @@ const LEVELS = [
 ];
 const fillOf = (level: number) => LEVELS.find((l) => l.level === level)?.fill ?? '#ffffff';
 const MENU_WIDTH = 210;
+const MENU_HEIGHT = 200;
 
 type Spot = { id: string; name: string; x: number; y: number };
 const spotAt = (e: MouseEvent, d: District): Spot => ({
   id: d.id,
   name: d.name,
-  x: Math.min(e.pageX + 12, window.scrollX + window.innerWidth - MENU_WIDTH),
-  y: e.pageY + 12,
+  x: Math.max(window.scrollX, Math.min(e.pageX + 12, window.scrollX + window.innerWidth - MENU_WIDTH)),
+  y: Math.max(window.scrollY, Math.min(e.pageY + 12, window.scrollY + window.innerHeight - MENU_HEIGHT)),
 });
 
 const NZMap = () => {
-  const [levels, setLevels] = useState<Record<string, number>>({});
+  const [levels, setLevels] = useState<Levels>({});
   const [menu, setMenu] = useState<Spot | null>(null);
   const [hover, setHover] = useState<Spot | null>(null);
-  const total = Object.values(levels).reduce((a, b) => a + b, 0);
+  const total = scoreOf(levels);
 
   const pick = (level: number) => {
     if (menu) setLevels((prev) => ({ ...prev, [menu.id]: level }));
