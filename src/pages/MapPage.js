@@ -34,15 +34,8 @@ function MapPage() {
             </section>
 
     <section className="donate">
-    Based from <div className="link" onClick={() => window.open('https://www.my-philippines-travel-level.com/')}>Denz's Project↗</div>. 
-
-    <br></br>
-    <br></br>
-
-
-    <br></br>
-    <br></br>
-
+      Based on <a className="link" href="https://github.com/OSSPhilippines/philippines-travel-level-map" target="_blank" rel="noopener noreferrer">Denz Del Villar's Philippines Travel Level map↗</a>.
+      {' '}<a className="link" href="https://github.com/Jomar77/Nz-map-app" target="_blank" rel="noopener noreferrer">Source code↗</a> (GPL-3.0).
     </section>
         
         </section>
