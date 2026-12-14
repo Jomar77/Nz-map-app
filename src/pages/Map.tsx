@@ -16,7 +16,7 @@ const LEVELS = [
 ];
 const fillOf = (level: number) => LEVELS.find((l) => l.level === level)?.fill ?? '#ffffff';
 const MENU_WIDTH = 210;
-const MENU_HEIGHT = 200;
+const MENU_HEIGHT = 290; // 7 rows of 40px on touch screens
 
 type Spot = { id: string; name: string; x: number; y: number };
 const spotAt = (e: MouseEvent, d: District): Spot => ({
@@ -44,11 +44,11 @@ const NZMap = ({ levels, setLevels }: Props) => {
         <span className="map-tooltip" style={{ left: hover.x, top: hover.y }}>{hover.name}</span>
       )}
       <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} onClick={() => setMenu(null)}>
-        <text x={250} y={90} textAnchor="middle" fontSize={34} fontWeight="bold">New Zealand Level {total}</text>
+        <text x={40} y={90} fontSize={38} fontWeight="bold">New Zealand Level {total}</text>
         {LEVELS.map(({ level, label, fill }, i) => (
-          <g key={level} transform={`translate(90 ${140 + i * 44})`}>
-            <rect width={32} height={32} rx={4} fill={fill} stroke="#000" />
-            <text x={44} y={23} fontSize={20}>{label}</text>
+          <g key={level} transform={`translate(40 ${140 + i * 58})`}>
+            <rect width={42} height={42} rx={5} fill={fill} stroke="#000" />
+            <text x={56} y={31} fontSize={28}>{label}</text>
           </g>
         ))}
         {districts.map((d) => (
@@ -63,7 +63,7 @@ const NZMap = ({ levels, setLevels }: Props) => {
             fillRule="evenodd"
             vectorEffect="non-scaling-stroke"
             onClick={(e) => { e.stopPropagation(); setMenu(spotAt(e, d)); }}
-            onMouseMove={(e) => setHover(spotAt(e, d))}
+            onPointerMove={(e) => e.pointerType === 'mouse' && setHover(spotAt(e, d))}
             onMouseLeave={() => setHover(null)}
           />
         ))}

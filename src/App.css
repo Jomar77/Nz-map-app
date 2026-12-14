@@ -41,7 +41,21 @@ body {
 .Map-padding {
   background-color: #9dc3fb;
   padding-top: 20px;
-  padding-bottom: 20;
+  padding-bottom: 20px;
+}
+
+/* Fit the whole map on screen in landscape, leaving room for the buttons. */
+.Map-padding svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 100px);
+}
+
+@media (pointer: coarse) {
+  .level-menu > div {
+    min-height: 40px;
+  }
 }
 
 .province-layer:hover {
