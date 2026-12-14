@@ -46,6 +46,7 @@ body {
 
 .province-layer:hover {
   cursor: pointer;
+  opacity: 0.75;
 }
 
 .level-menu {
