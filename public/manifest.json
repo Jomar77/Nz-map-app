@@ -1,16 +1,21 @@
 {
-  "short_name": "PH Travel Level",
-  "name": "My Philippines Travel Level",
+  "short_name": "NZ Travel Level",
+  "name": "My New Zealand Travel Level",
   "icons": [
     {
-      "src": "ph.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
     },
     {
-      "src": "ph-blank.jpg",
-      "type": "image/jpg",
+      "src": "icon-192.png",
+      "type": "image/png",
       "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ],
   "start_url": ".",
