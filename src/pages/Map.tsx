@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import { useState, type Dispatch, type MouseEvent, type SetStateAction } from 'react';
 import data from '../districts.json';
 import { total as scoreOf, type Levels } from '../levels';
 import '../App.css';
@@ -26,8 +26,9 @@ const spotAt = (e: MouseEvent, d: District): Spot => ({
   y: Math.max(window.scrollY, Math.min(e.pageY + 12, window.scrollY + window.innerHeight - MENU_HEIGHT)),
 });
 
-const NZMap = () => {
-  const [levels, setLevels] = useState<Levels>({});
+type Props = { levels: Levels; setLevels: Dispatch<SetStateAction<Levels>> };
+
+const NZMap = ({ levels, setLevels }: Props) => {
   const [menu, setMenu] = useState<Spot | null>(null);
   const [hover, setHover] = useState<Spot | null>(null);
   const total = scoreOf(levels);

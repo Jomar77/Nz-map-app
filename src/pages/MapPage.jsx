@@ -1,6 +1,7 @@
 import React, {  useCallback, useRef } from "react";
 import { toJpeg } from 'html-to-image'
 import Map from "./Map"
+import { useLevels } from "../useLevels"
 import AdSlot, { adsOn } from "../AdSlot"
 import ".././App.css"
 
@@ -8,6 +9,10 @@ const kofi = import.meta.env.VITE_KOFI_USERNAME;
 
 function MapPage() {
     const divRef = useRef(null);
+    const [levels, setLevels] = useLevels();
+    const reset = () => {
+      if (window.confirm('Clear your whole map? This can\'t be undone.')) setLevels({});
+    };
   
     const fileName = 'NZMap.jpg'
   
@@ -31,9 +36,12 @@ function MapPage() {
         <section>
             <section className="Map-container">
                 <section className="Map-padding" ref={divRef}>
-                    <Map/>
+                    <Map levels={levels} setLevels={setLevels}/>
                 </section>
-                <section className="save-image-button" onClick={downloadJpg}>Save Image</section>
+                <div className="map-buttons">
+                    <button type="button" className="save-image-button" onClick={downloadJpg}>Save Image</button>
+                    <button type="button" className="save-image-button" onClick={reset}>Reset map</button>
+                </div>
             </section>
 
     <AdSlot/>

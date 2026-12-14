@@ -117,18 +117,20 @@ body {
   background-color: lightgray;
 }
 
+.map-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
 .save-image-button {
-  position: relative;
   background-color: white;
+  border: none;
   border-radius: 10px;
   min-height: 30px;
-  align-items: center;
-  display: flex;
-  width: 100px;
-  justify-content: center;
-  left: 50%;
-  margin-left: -50px;
-  margin-bottom: 20px;
+  min-width: 100px;
+  font: inherit;
 }
 
 .save-image-button:hover {
