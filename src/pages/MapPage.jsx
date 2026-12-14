@@ -4,7 +4,7 @@ import Map from "./Map"
 import AdSlot, { adsOn } from "../AdSlot"
 import ".././App.css"
 
-const kofi = process.env.REACT_APP_KOFI_USERNAME;
+const kofi = import.meta.env.VITE_KOFI_USERNAME;
 
 function MapPage() {
     const divRef = useRef(null);

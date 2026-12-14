@@ -8,8 +8,8 @@ Live at <https://nz-map.jncrd.dev>.
 
 ```bash
 npm ci
-npm start        # dev server on http://localhost:3000
-npm run build    # production build in build/
+npm run dev      # dev server on http://localhost:5173
+npm run build    # production build in dist/
 ```
 
 ## Ads and Ko-fi
@@ -18,9 +18,9 @@ Nothing shows until you set these in Vercel (Project Settings > Environment Vari
 
 | Variable | What it turns on |
 | --- | --- |
-| `REACT_APP_ADSENSE_CLIENT` | AdSense publisher ID, like `ca-pub-123...` |
-| `REACT_APP_ADSENSE_SLOT` | The ad unit's slot ID. Ads show only when both are set. |
-| `REACT_APP_KOFI_USERNAME` | Your Ko-fi name, for the footer's Ko-fi link |
+| `VITE_ADSENSE_CLIENT` | AdSense publisher ID, like `ca-pub-123...` |
+| `VITE_ADSENSE_SLOT` | The ad unit's slot ID. Ads show only when both are set. |
+| `VITE_KOFI_USERNAME` | Your Ko-fi name, for the footer's Ko-fi link |
 
 AdSense also needs `ads.txt` at the root domain (`https://jncrd.dev/ads.txt`), and its Privacy & messaging consent message for visitors from Europe and the UK.
 
