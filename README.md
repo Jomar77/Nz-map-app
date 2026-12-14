@@ -24,8 +24,18 @@ Nothing shows until you set these in Vercel (Project Settings > Environment Vari
 
 AdSense also needs `ads.txt` at the root domain (`https://jncrd.dev/ads.txt`), and its Privacy & messaging consent message for visitors from Europe and the UK.
 
+## District map
+
+The map draws New Zealand's 67 districts (territorial authorities) from `src/districts.json`. To rebuild it from a newer Stats NZ release, download *Territorial Authority 2026 Clipped* from Stats NZ Datafinder (Shapefile zip, or a GeoJSON simplified in mapshaper or QGIS), then run:
+
+```bash
+npm run districts -- path/to/territorial-authority-clipped-generalised.geojson
+```
+
 ## Credits and licence
 
 This is a New Zealand adaptation of [philippines-travel-level-map](https://github.com/OSSPhilippines/philippines-travel-level-map) by Denz Del Villar and the OSSPhilippines contributors.
+
+District boundaries: *Territorial Authority 2026 Clipped* by Stats NZ, from [Stats NZ Datafinder](https://datafinder.stats.govt.nz/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: the boundaries were reprojected to WGS84, simplified, and the Chatham Islands moved into an inset. Stats NZ does not endorse this app.
 
 Licensed under the GNU General Public License v3.0, the same licence as the original. See [LICENSE](LICENSE).

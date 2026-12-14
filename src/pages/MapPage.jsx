@@ -41,6 +41,7 @@ function MapPage() {
     <section className="donate">
       Based on <a className="link" href="https://github.com/OSSPhilippines/philippines-travel-level-map" target="_blank" rel="noopener noreferrer">Denz Del Villar's Philippines Travel Level map↗</a>.
       {' '}<a className="link" href="https://github.com/Jomar77/Nz-map-app" target="_blank" rel="noopener noreferrer">Source code↗</a> (GPL-3.0).
+      {' '}District boundaries: Territorial Authority 2026 Clipped, <a className="link" href="https://datafinder.stats.govt.nz/" target="_blank" rel="noopener noreferrer">Stats NZ↗</a>, licensed under <a className="link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0↗</a>, simplified and reprojected for this map.
       {kofi && <> <a className="link" href={`https://ko-fi.com/${encodeURIComponent(kofi)}`} target="_blank" rel="noopener noreferrer">Support me on Ko-fi↗</a></>}
       <details className="privacy">
         <summary>Privacy</summary>

@@ -1,0 +1,80 @@
+import { useState, type MouseEvent } from 'react';
+import data from '../districts.json';
+import '../App.css';
+
+type District = { id: string; name: string; d: string };
+const { width, height, districts }: { width: number; height: number; districts: District[] } = data;
+
+const LEVELS = [
+  { level: 5, label: 'Lived there', fill: '#e84c3d' },
+  { level: 4, label: 'Stayed there', fill: '#d58337' },
+  { level: 3, label: 'Visited there', fill: '#f3c218' },
+  { level: 2, label: 'Alighted there', fill: '#30cc70' },
+  { level: 1, label: 'Passed there', fill: '#3598db' },
+  { level: 0, label: 'Never been there', fill: '#ffffff' },
+];
+const fillOf = (level: number) => LEVELS.find((l) => l.level === level)?.fill ?? '#ffffff';
+const MENU_WIDTH = 210;
+
+type Spot = { id: string; name: string; x: number; y: number };
+const spotAt = (e: MouseEvent, d: District): Spot => ({
+  id: d.id,
+  name: d.name,
+  x: Math.min(e.pageX + 12, window.scrollX + window.innerWidth - MENU_WIDTH),
+  y: e.pageY + 12,
+});
+
+const NZMap = () => {
+  const [levels, setLevels] = useState<Record<string, number>>({});
+  const [menu, setMenu] = useState<Spot | null>(null);
+  const [hover, setHover] = useState<Spot | null>(null);
+  const total = Object.values(levels).reduce((a, b) => a + b, 0);
+
+  const pick = (level: number) => {
+    if (menu) setLevels((prev) => ({ ...prev, [menu.id]: level }));
+    setMenu(null);
+  };
+
+  return (
+    <div>
+      {hover && !menu && (
+        <span className="map-tooltip" style={{ left: hover.x, top: hover.y }}>{hover.name}</span>
+      )}
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} onClick={() => setMenu(null)}>
+        <text x={250} y={90} textAnchor="middle" fontSize={34} fontWeight="bold">New Zealand Level {total}</text>
+        {LEVELS.map(({ level, label, fill }, i) => (
+          <g key={level} transform={`translate(90 ${140 + i * 44})`}>
+            <rect width={32} height={32} rx={4} fill={fill} stroke="#000" />
+            <text x={44} y={23} fontSize={20}>{label}</text>
+          </g>
+        ))}
+        {districts.map((d) => (
+          <path
+            key={d.id}
+            className="province-layer"
+            d={d.d}
+            fill={fillOf(levels[d.id] ?? 0)}
+            stroke="#000"
+            strokeWidth={1}
+            strokeLinejoin="round"
+            fillRule="evenodd"
+            vectorEffect="non-scaling-stroke"
+            onClick={(e) => { e.stopPropagation(); setMenu(spotAt(e, d)); }}
+            onMouseMove={(e) => setHover(spotAt(e, d))}
+            onMouseLeave={() => setHover(null)}
+          />
+        ))}
+      </svg>
+      {menu && (
+        <div className="level-menu" style={{ position: 'absolute', left: menu.x, top: menu.y }}>
+          <div className="menu-header">{menu.name}</div>
+          {LEVELS.map(({ level, label }) => (
+            <div key={level} className={`level-${level}`} onClick={() => pick(level)}>{label}</div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default NZMap;
