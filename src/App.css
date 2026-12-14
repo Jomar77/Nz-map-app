@@ -214,3 +214,8 @@ height: 100h;
     transform: rotate(360deg);
   }
 }
+
+.privacy {
+  margin-top: 12px;
+  font-size: 0.9em;
+}
