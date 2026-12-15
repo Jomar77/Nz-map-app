@@ -30,26 +30,21 @@ body {
 
 .Map-container {
   background-color: #9dc3fb;
-  width: 100dvw;
-  height: 100dvh;
-  display: table-cell;
-  transform: scale(1); /* Adjust scale as needed */
-  transform-origin: top center; /* Keeps map anchored at the top */
-  overflow: hidden; /* Prevents overflow */
 }
 
 .Map-padding {
   background-color: #9dc3fb;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  padding: 12px 8px;
 }
 
-/* Fit the whole map on screen in landscape, leaving room for the buttons. */
+/* Fit the whole map on screen, leaving room for the buttons, and stop it
+   growing past the original Philippines map's size on big screens. */
 .Map-padding svg {
   display: block;
-  width: 100%;
+  /* The map is 1000 x 1400, so width = height x 5/7. */
+  width: min(100%, calc(min(100dvh - 90px, 760px) * 5 / 7));
   height: auto;
-  max-height: calc(100dvh - 100px);
+  margin: 0 auto;
 }
 
 @media (pointer: coarse) {
@@ -135,7 +130,7 @@ body {
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .save-image-button {
@@ -215,7 +210,8 @@ height: 100h;
 
 .donate {
   text-align: center;
-  padding: 0 20px 60px;
+  font-size: 0.85em;
+  padding: 0 20px 24px;
 }
 
 .donate-button {
