@@ -1,6 +1,7 @@
 import { useState, type Dispatch, type MouseEvent, type SetStateAction } from 'react';
 import data from '../districts.json';
 import { total as scoreOf, type Levels } from '../levels';
+import { shortName } from '../names';
 import '../App.css';
 
 type District = { id: string; name: string; d: string };
@@ -21,7 +22,7 @@ const MENU_HEIGHT = 290; // 7 rows of 40px on touch screens
 type Spot = { id: string; name: string; x: number; y: number };
 const spotAt = (e: MouseEvent, d: District): Spot => ({
   id: d.id,
-  name: d.name,
+  name: shortName(d.name),
   x: Math.max(window.scrollX, Math.min(e.pageX + 12, window.scrollX + window.innerWidth - MENU_WIDTH)),
   y: Math.max(window.scrollY, Math.min(e.pageY + 12, window.scrollY + window.innerHeight - MENU_HEIGHT)),
 });
