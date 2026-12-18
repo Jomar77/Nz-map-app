@@ -63,8 +63,8 @@ body {
    1000 x 1400, so height = width x 7/5. */
 .Map-padding svg {
   display: block;
-  /* 32px leaves room for the padding and a desktop scrollbar. */
-  width: clamp(540px, 100vw - 32px, 800px);
+  /* 48px leaves room for the padding and a desktop scrollbar (up to 17px). */
+  width: clamp(540px, 100vw - 48px, 800px);
   height: auto;
 }
 
