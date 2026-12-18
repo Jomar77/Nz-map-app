@@ -43,10 +43,9 @@ body {
   background-color: #9dc3fb;
 }
 
-/* The map scrolls sideways on its own on narrow screens, like the Philippines
-   map, so the buttons and footer stay put. */
+/* The map is never narrower than 540px, so on narrow phones it scrolls
+   sideways on its own and the buttons and footer stay put. */
 .map-scroll {
-  container-type: inline-size;
   overflow-x: auto;
 }
 
@@ -64,7 +63,8 @@ body {
    1000 x 1400, so height = width x 7/5. */
 .Map-padding svg {
   display: block;
-  width: clamp(540px, 100cqw - 16px, 800px);
+  /* 32px leaves room for the padding and a desktop scrollbar. */
+  width: clamp(540px, 100vw - 32px, 800px);
   height: auto;
 }
 

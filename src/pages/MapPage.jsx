@@ -20,7 +20,9 @@ function MapPage() {
       if (divRef.current === null) {
         return
       }
-      toJpeg(divRef.current, { cacheBust: true, })
+      // margin 0: html-to-image copies the computed centring margin onto the copy,
+      // which would shift the map out of the saved picture.
+      toJpeg(divRef.current, { cacheBust: true, style: { margin: '0' } })
         .then((dataUrl) => {
           const link = document.createElement('a')
           link.download = `${fileName}`
