@@ -33,11 +33,13 @@ function MapPage() {
     }, [divRef]);
 
     return (
-        <section>
+        <section className="map-page">
             <section className="Map-container">
-                <section className="Map-padding" ref={divRef}>
-                    <Map levels={levels} setLevels={setLevels}/>
-                </section>
+                <div className="map-scroll">
+                    <section className="Map-padding" ref={divRef}>
+                        <Map levels={levels} setLevels={setLevels}/>
+                    </section>
+                </div>
                 <div className="map-buttons">
                     <button type="button" className="save-image-button" onClick={downloadJpg}>Save Image</button>
                     <button type="button" className="save-image-button" onClick={reset}>Reset map</button>

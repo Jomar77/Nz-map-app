@@ -1,5 +1,16 @@
+/* Fill the screen, so a short page still puts the footer at the bottom. */
 .App {
   background-color: #9dc3fb;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 body {
@@ -32,19 +43,29 @@ body {
   background-color: #9dc3fb;
 }
 
+/* The map scrolls sideways on its own on narrow screens, like the Philippines
+   map, so the buttons and footer stay put. */
+.map-scroll {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+/* Sized to the svg, not the page, so Save Image gets the whole map even
+   when it is wider than the screen. */
 .Map-padding {
   background-color: #9dc3fb;
   padding: 12px 8px;
+  width: fit-content;
+  margin: 0 auto;
 }
 
-/* Fit the whole map on screen, leaving room for the buttons, and stop it
-   growing past the original Philippines map's size on big screens. */
+/* Big enough to scroll through rather than squeezed onto one screen: at
+   least 540px wide (the Philippines map's size) and up to 800px. The map is
+   1000 x 1400, so height = width x 7/5. */
 .Map-padding svg {
   display: block;
-  /* The map is 1000 x 1400, so width = height x 5/7. */
-  width: min(100%, calc(min(100dvh - 90px, 760px) * 5 / 7));
+  width: clamp(540px, 100cqw - 16px, 800px);
   height: auto;
-  margin: 0 auto;
 }
 
 @media (pointer: coarse) {
@@ -209,6 +230,7 @@ height: 100h;
 }
 
 .donate {
+  margin-top: auto;
   text-align: center;
   font-size: 0.85em;
   padding: 0 20px 24px;
