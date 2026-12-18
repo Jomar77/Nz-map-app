@@ -20,7 +20,9 @@ function MapPage() {
       if (divRef.current === null) {
         return
       }
-      toJpeg(divRef.current, { cacheBust: true, })
+      // margin 0: html-to-image copies the computed centring margin onto the copy,
+      // which would shift the map out of the saved picture.
+      toJpeg(divRef.current, { cacheBust: true, style: { margin: '0' } })
         .then((dataUrl) => {
           const link = document.createElement('a')
           link.download = `${fileName}`
@@ -33,11 +35,13 @@ function MapPage() {
     }, [divRef]);
 
     return (
-        <section>
+        <section className="map-page">
             <section className="Map-container">
-                <section className="Map-padding" ref={divRef}>
-                    <Map levels={levels} setLevels={setLevels}/>
-                </section>
+                <div className="map-scroll">
+                    <section className="Map-padding" ref={divRef}>
+                        <Map levels={levels} setLevels={setLevels}/>
+                    </section>
+                </div>
                 <div className="map-buttons">
                     <button type="button" className="save-image-button" onClick={downloadJpg}>Save Image</button>
                     <button type="button" className="save-image-button" onClick={reset}>Reset map</button>
