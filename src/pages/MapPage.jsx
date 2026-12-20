@@ -38,10 +38,10 @@ function MapPage() {
         <section className="map-page">
             <section className="Map-container">
                 {viewingShared && (
-                    <div className="shared-banner" role="status">
-                        <span>You're looking at a map someone shared. Your own map is still saved.</span>
-                        <button type="button" className="save-image-button" onClick={keepOwnMap}>Keep my own map</button>
-                        <button type="button" className="save-image-button" onClick={adoptSharedMap}>Use this map</button>
+                    <div className="shared-banner" role="region" aria-label="Shared map">
+                        <span>You're looking at a map someone shared. Your own map is still saved, and changes here aren't kept until you choose.</span>
+                        <button type="button" className="shared-banner-button" onClick={keepOwnMap}>Keep my own map</button>
+                        <button type="button" className="shared-banner-button" onClick={adoptSharedMap}>Use this map</button>
                     </div>
                 )}
                 <div className="map-scroll">

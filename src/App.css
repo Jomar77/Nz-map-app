@@ -268,3 +268,19 @@ height: 100h;
   border-radius: 6px;
   background: #eaf4fb;
 }
+
+.shared-banner-button {
+  padding: 6px 12px;
+  border: 1px solid #1f6fa8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1f4f78;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shared-banner-button:hover,
+.shared-banner-button:focus-visible {
+  background: #1f6fa8;
+  color: #fff;
+}
