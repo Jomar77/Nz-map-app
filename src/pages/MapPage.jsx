@@ -9,7 +9,7 @@ const kofi = import.meta.env.VITE_KOFI_USERNAME;
 
 function MapPage() {
     const divRef = useRef(null);
-    const [levels, setLevels] = useLevels();
+    const { levels, setLevels, viewingShared, keepOwnMap, adoptSharedMap } = useLevels();
     const reset = () => {
       if (window.confirm('Clear your whole map? This can\'t be undone.')) setLevels({});
     };
@@ -37,6 +37,13 @@ function MapPage() {
     return (
         <section className="map-page">
             <section className="Map-container">
+                {viewingShared && (
+                    <div className="shared-banner" role="region" aria-label="Shared map">
+                        <span>You're looking at a map someone shared. Your own map is still saved, and changes here aren't kept until you choose.</span>
+                        <button type="button" className="shared-banner-button" onClick={keepOwnMap}>Keep my own map</button>
+                        <button type="button" className="shared-banner-button" onClick={adoptSharedMap}>Use this map</button>
+                    </div>
+                )}
                 <div className="map-scroll">
                     <section className="Map-padding" ref={divRef}>
                         <Map levels={levels} setLevels={setLevels}/>
