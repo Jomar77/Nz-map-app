@@ -65,6 +65,7 @@ const NZMap = ({ levels, setLevels }: Props) => {
   const onRegionKey = (e: KeyboardEvent<SVGPathElement>, d: District) => {
     if (!opensMenu(e.key)) return;
     e.preventDefault();
+    if (e.repeat) return; // a held Enter would open, close and reopen the menu
     setHover(null);
     setMenu(spotOfElement(e.currentTarget, d));
   };
@@ -74,7 +75,7 @@ const NZMap = ({ levels, setLevels }: Props) => {
     e.preventDefault();
     if ('move' in action) {
       setLevel(LEVELS[action.move].level);
-      options.current[action.move]?.focus();
+      options.current[action.move]?.focus({ preventScroll: true });
     } else {
       close(true);
     }
