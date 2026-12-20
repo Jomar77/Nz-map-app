@@ -31,10 +31,11 @@ test('arrow keys move through the levels and wrap around', () => {
   assert.deepEqual(menuKey('End', 1), { move: 5 });
 });
 
-test('Escape, Enter and Space close the menu; other keys do nothing', () => {
+test('Escape, Tab, Enter and Space close the menu; other keys do nothing', () => {
   assert.deepEqual(menuKey('Escape', 2), { close: true });
+  assert.deepEqual(menuKey('Tab', 2), { close: true });
   assert.deepEqual(menuKey('Enter', 2), { close: true });
   assert.deepEqual(menuKey(' ', 2), { close: true });
   assert.equal(menuKey('a', 2), null);
-  assert.equal(menuKey('Tab', 2), null);
+  assert.equal(menuKey('Shift', 2), null);
 });

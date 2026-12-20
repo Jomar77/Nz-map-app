@@ -299,14 +299,11 @@ height: 100h;
   font: inherit;
 }
 
-/* Keyboard focus (#15): a thick dark outline on the focused region and menu item. */
-.province-layer:focus {
+/* Keyboard focus (#15): Map.tsx draws the region's ring on top of the map; the
+   menu item gets an outline. */
+.province-layer:focus,
+.level-menu:focus {
   outline: none;
-}
-
-.province-layer:focus-visible {
-  stroke: #1a1a1a;
-  stroke-width: 4px;
 }
 
 .level-menu [role='radio']:focus-visible {

@@ -18,7 +18,7 @@ export const regionLabel = (name: string, level: number) => `${name}, ${labelOf(
 export const opensMenu = (key: string) => key === 'Enter' || key === ' ';
 
 // The level menu is a radio group: arrows move (and choose), Home and End jump,
-// Enter, Space and Escape close it and hand focus back to the region.
+// Enter, Space, Escape and Tab close it and hand focus back to the region.
 export type MenuAction = { move: number } | { close: true } | null;
 
 export const menuKey = (key: string, index: number): MenuAction => {
@@ -35,6 +35,7 @@ export const menuKey = (key: string, index: number): MenuAction => {
     case 'End':
       return { move: n - 1 };
     case 'Escape':
+    case 'Tab':
     case 'Enter':
     case ' ':
       return { close: true };

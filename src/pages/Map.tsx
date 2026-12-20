@@ -20,6 +20,13 @@ const spotAt = (pageX: number, pageY: number, d: District): Spot => ({
   x: Math.max(window.scrollX, Math.min(pageX + 12, window.scrollX + window.innerWidth - MENU_WIDTH)),
   y: Math.max(window.scrollY, Math.min(pageY + 12, window.scrollY + window.innerHeight - MENU_HEIGHT)),
 });
+const focusVisible = (el: Element) => {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    return true; // browsers without :focus-visible: always show it
+  }
+};
 const spotOfElement = (el: Element, d: District) => {
   const r = el.getBoundingClientRect();
   return spotAt(r.left + r.width / 2 + window.scrollX, r.top + r.height / 2 + window.scrollY, d);
@@ -30,6 +37,7 @@ type Props = { levels: Levels; setLevels: Dispatch<SetStateAction<Levels>> };
 const NZMap = ({ levels, setLevels }: Props) => {
   const [menu, setMenu] = useState<Spot | null>(null);
   const [hover, setHover] = useState<Spot | null>(null);
+  const [focused, setFocused] = useState<District | null>(null); // keyboard focus only
   const regions = useRef<Record<string, SVGPathElement | null>>({});
   const options = useRef<(HTMLDivElement | null)[]>([]);
   const total = scoreOf(levels);
@@ -38,14 +46,15 @@ const NZMap = ({ levels, setLevels }: Props) => {
 
   // When the menu opens, focus its checked level so arrow keys work at once.
   useEffect(() => {
-    if (menu) options.current[menuIndex]?.focus();
+    if (menu) options.current[menuIndex]?.focus({ preventScroll: true });
   }, [menu?.id]); // only on open or a new region, not on every arrow press
 
   const setLevel = (level: number) => {
     if (menu) setLevels((prev) => ({ ...prev, [menu.id]: level }));
   };
   const close = (refocus: boolean) => {
-    if (refocus && menu) regions.current[menu.id]?.focus();
+    // preventScroll: focusing would otherwise scroll a wide map sideways on phones.
+    if (refocus && menu) regions.current[menu.id]?.focus({ preventScroll: true });
     setMenu(null);
   };
   const pick = (level: number) => {
@@ -104,19 +113,30 @@ const NZMap = ({ levels, setLevels }: Props) => {
             tabIndex={0}
             role="button"
             aria-label={regionLabel(shortName(d.name), levels[d.id] ?? 0)}
-            aria-haspopup="true"
             aria-expanded={menu?.id === d.id}
+            aria-controls={menu?.id === d.id ? 'level-menu' : undefined}
             onKeyDown={(e) => onRegionKey(e, d)}
+            onFocus={(e) => setFocused(focusVisible(e.currentTarget) ? d : null)}
+            onBlur={() => setFocused(null)}
             onClick={(e) => { e.stopPropagation(); setMenu(spotAt(e.pageX, e.pageY, d)); }}
             onPointerMove={(e) => e.pointerType === 'mouse' && setHover(spotAt(e.pageX, e.pageY, d))}
             onMouseLeave={() => setHover(null)}
           />
         ))}
+        {focused && (
+          // Drawn after every region so neighbours can't paint over it: dark outside, white inside.
+          <g className="focus-ring" pointerEvents="none" fill="none" strokeLinejoin="round" fillRule="evenodd">
+            <path d={focused.d} stroke="#1a1a1a" strokeWidth={5} vectorEffect="non-scaling-stroke" />
+            <path d={focused.d} stroke="#ffffff" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+          </g>
+        )}
       </svg>
       {menu && (
         <div
           className="level-menu"
+          id="level-menu"
           style={{ position: 'absolute', left: menu.x, top: menu.y }}
+          tabIndex={-1} // a click on the header keeps focus here, so blur doesn't close the menu
           role="radiogroup"
           aria-labelledby="level-menu-name"
           onKeyDown={onMenuKey}
