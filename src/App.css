@@ -298,3 +298,18 @@ height: 100h;
   padding: 4px 6px;
   font: inherit;
 }
+
+/* Keyboard focus (#15): a thick dark outline on the focused region and menu item. */
+.province-layer:focus {
+  outline: none;
+}
+
+.province-layer:focus-visible {
+  stroke: #1a1a1a;
+  stroke-width: 4px;
+}
+
+.level-menu [role='radio']:focus-visible {
+  outline: 3px solid #1a1a1a;
+  outline-offset: -3px;
+}
