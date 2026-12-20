@@ -26,8 +26,8 @@ test('names are unique and non-empty', () => {
   assert.equal(new Set(names).size, names.length);
 });
 
-test('every district has exactly one drawable path', () => {
-  for (const { id, d } of districts) assert.match(d, /^M[\d.,\- MLZmlz]+$/, `district ${id}`);
+test('every district has a path of SVG move, line and close commands', () => {
+  for (const { id, d } of districts) assert.match(d, /^M\d[\d.,\- MLZmlz]*$/, `district ${id}`);
 });
 
 test('path data stays small enough to load fast on phones', () => {
