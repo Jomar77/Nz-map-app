@@ -254,3 +254,17 @@ height: 100h;
   margin-top: 12px;
   font-size: 0.9em;
 }
+
+.shared-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px auto;
+  padding: 8px 12px;
+  max-width: 720px;
+  border: 1px solid #3598db;
+  border-radius: 6px;
+  background: #eaf4fb;
+}

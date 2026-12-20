@@ -13,3 +13,14 @@ export const decode = (code: string | null, ids: string[]): Levels | null => {
   });
   return levels;
 };
+
+// Share links: ?v=1&l=<one digit per district>. The version lets the encoding change later.
+const SHARE_VERSION = '1';
+
+export const shareQuery = (levels: Levels, ids: string[]) => `v=${SHARE_VERSION}&l=${encode(levels, ids)}`;
+
+export const readShare = (search: string, ids: string[]): Levels | null => {
+  const params = new URLSearchParams(search);
+  if (params.get('v') !== SHARE_VERSION) return null;
+  return decode(params.get('l'), ids);
+};
