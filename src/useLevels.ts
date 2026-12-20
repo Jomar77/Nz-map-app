@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import data from './districts.json';
-import { decode, encode, readShare, removeShare, startState, type Levels } from './levels';
+import { decode, encode, readShare, removeShare, shareUrl, startState, type Levels } from './levels';
 
 const ids = data.districts.map((d) => d.id);
 const KEY = 'nz-map-levels-v1';
@@ -48,5 +48,7 @@ export const useLevels = () => {
   };
   const adoptSharedMap = () => setViewingShared(false);
 
-  return { levels, setLevels, viewingShared, keepOwnMap, adoptSharedMap };
+  const linkToMap = () => shareUrl(window.location.href, levels, ids);
+
+  return { levels, setLevels, viewingShared, keepOwnMap, adoptSharedMap, linkToMap };
 };
