@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readShare, removeShare, shareQuery, startState } from '../src/levels.ts';
+import { readShare, removeShare, shareQuery, shareUrl, startState } from '../src/levels.ts';
 
 const ids = ['001', '002', '003'];
 
@@ -55,4 +55,10 @@ test('a different saved map: show the shared one and ask', () => {
 test('removeShare drops only the share parameters', () => {
   assert.equal(removeShare('?fbclid=abc&v=1&l=500&x=2'), '?fbclid=abc&x=2');
   assert.equal(removeShare('?v=1&l=500'), '');
+});
+
+test('shareUrl builds a link that readShare reads back, dropping old query and hash', () => {
+  const url = shareUrl('https://nz-map.jncrd.dev/?v=1&l=000#top', { '002': 4 }, ids);
+  assert.equal(url, 'https://nz-map.jncrd.dev/?v=1&l=040');
+  assert.deepEqual(readShare(new URL(url).search, ids), { '002': 4 });
 });

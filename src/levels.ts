@@ -43,3 +43,11 @@ export const startState = (shared: Levels | null, saved: Levels | null) => {
   const hasOwnMap = saved !== null && total(saved) > 0;
   return { levels: shared, viewingShared: hasOwnMap && !sameMap(saved, shared) };
 };
+
+// The page's own address with only the share code as its query.
+export const shareUrl = (pageUrl: string, levels: Levels, ids: string[]) => {
+  const url = new URL(pageUrl);
+  url.search = shareQuery(levels, ids);
+  url.hash = '';
+  return url.toString();
+};

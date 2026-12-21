@@ -46,6 +46,7 @@ const NZMap = ({ levels, setLevels }: Props) => {
       )}
       <svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} onClick={() => setMenu(null)}>
         <text x={40} y={90} fontSize={38} fontWeight="bold">New Zealand Level {total}</text>
+        <text x={40} y={height - 30} fontSize={22} fill="#555">nz-map.jncrd.dev</text>
         {LEVELS.map(({ level, label, fill }, i) => (
           <g key={level} transform={`translate(40 ${140 + i * 58})`}>
             <rect width={42} height={42} rx={5} fill={fill} stroke="#000" />

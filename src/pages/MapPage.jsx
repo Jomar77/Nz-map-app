@@ -1,4 +1,4 @@
-import React, {  useCallback, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { toJpeg } from 'html-to-image'
 import Map from "./Map"
 import { useLevels } from "../useLevels"
@@ -9,7 +9,21 @@ const kofi = import.meta.env.VITE_KOFI_USERNAME;
 
 function MapPage() {
     const divRef = useRef(null);
-    const { levels, setLevels, viewingShared, keepOwnMap, adoptSharedMap } = useLevels();
+    const { levels, setLevels, viewingShared, keepOwnMap, adoptSharedMap, linkToMap } = useLevels();
+    const [copied, setCopied] = useState(null); // the link shown after Copy link, or null
+    useEffect(() => setCopied(null), [levels]); // a changed map makes the shown link stale
+
+    const copyLink = async () => {
+      const link = linkToMap();
+      setCopied(null); // so a second copy is announced again
+      try {
+        await navigator.clipboard.writeText(link);
+        setCopied({ link, ok: true });
+      } catch {
+        // Clipboard blocked (older browsers, some in-app browsers): show the link to copy by hand.
+        setCopied({ link, ok: false });
+      }
+    };
     const reset = () => {
       if (window.confirm('Clear your whole map? This can\'t be undone.')) setLevels({});
     };
@@ -50,9 +64,19 @@ function MapPage() {
                     </section>
                 </div>
                 <div className="map-buttons">
+                    <button type="button" className="save-image-button" onClick={copyLink}>Copy link</button>
                     <button type="button" className="save-image-button" onClick={downloadJpg}>Save Image</button>
                     <button type="button" className="save-image-button" onClick={reset}>Reset map</button>
                 </div>
+                {copied && (
+                    <p className="copy-status" role="status">
+                        {copied.ok ? 'Link copied. Anyone who opens it sees this map.' : 'Copy this link to share your map:'}
+                    </p>
+                )}
+                {copied && !copied.ok && (
+                    <input className="copy-field" readOnly value={copied.link} aria-label="Link to your map"
+                        onFocus={(e) => e.target.setSelectionRange(0, e.target.value.length)} />
+                )}
             </section>
 
     <AdSlot/>
