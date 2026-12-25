@@ -12,6 +12,17 @@ npm run dev      # dev server on http://localhost:5173
 npm run build    # production build in dist/
 ```
 
+## Accessibility
+
+`npm test` (and so `npm run build` and CI) runs axe on the map page, with the level menu closed and open, and fails on any serious or critical issue (`test/a11y.test.ts`). axe can't judge colour contrast or reading order without a real browser, so check these by hand before a release:
+
+- [ ] **Tab** moves through the 67 regions in order, with a visible focus ring on each.
+- [ ] **Enter** or **Space** on a region opens the level menu with the current level selected.
+- [ ] In the menu, the **arrow keys** move and choose, **Home** and **End** jump, and **Enter**, **Space**, **Escape** or **Tab** close it and return focus to the region.
+- [ ] A screen reader (VoiceOver or NVDA) reads each region as its name and level, like "Waikato, visited there", and reads the menu as a radio group named after the region.
+- [ ] The buttons below the map (Copy link, Save Image, Reset map) can be reached and used by keyboard alone.
+- [ ] Text and region colours stay readable at 200% zoom.
+
 ## Ads and Ko-fi
 
 Nothing shows until you set these in Vercel (Project Settings > Environment Variables) and redeploy:
