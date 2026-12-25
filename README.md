@@ -14,7 +14,7 @@ npm run build    # production build in dist/
 
 ## Accessibility
 
-`npm test` (and so `npm run build` and CI) runs axe on the map page, with the level menu closed and open, and fails on any serious or critical issue (`test/a11y.test.ts`). axe can't judge colour contrast or reading order without a real browser, so check these by hand before a release:
+`npm test` (and so `npm run build` and CI) runs axe on the map page, with the level menu closed and open, and fails on any serious or critical issue (`test/a11y.test.ts`). axe can't judge colour contrast, reading order or hidden-but-focusable elements without a real browser, so check these by hand before a release (it needs Node 22.22 or later, as jsdom does):
 
 - [ ] **Tab** moves through the 67 regions in order, with a visible focus ring on each.
 - [ ] **Enter** or **Space** on a region opens the level menu with the current level selected.
@@ -22,6 +22,7 @@ npm run build    # production build in dist/
 - [ ] A screen reader (VoiceOver or NVDA) reads each region as its name and level, like "Waikato, visited there", and reads the menu as a radio group named after the region.
 - [ ] The buttons below the map (Copy link, Save Image, Reset map) can be reached and used by keyboard alone.
 - [ ] Text and region colours stay readable at 200% zoom.
+- [ ] Nothing hidden from screen readers (`aria-hidden`) can still take keyboard focus. jsdom can't check this.
 
 ## Ads and Ko-fi
 
