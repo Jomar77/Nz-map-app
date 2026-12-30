@@ -16,6 +16,7 @@ All helpers live in `.claude/skills/verify-nz-map/scripts/` and are run from the
 | `VERIFY_STATE` | `/tmp/verify-nz-map-state/$VERIFY_PORT` | Scratch: build output, pid, logs. Removed by cleanup. |
 | `VERIFY_BROWSER` | `docker` | `docker` = Chromium from `mcr.microsoft.com/playwright:v1.49.0-noble` (boxes with no browser). `local` = `npx playwright install chromium` on this machine. |
 | `VERIFY_PW_DIR` | `/tmp/verify-nz-map-pw` | Scratch npm dir holding `playwright@1.49.0`, outside the repo so no manifest changes. |
+| `VERIFY_CHROMIUM` | unset | With `VERIFY_BROWSER=local`: path to a Chromium binary to use instead of `npx playwright install chromium` (for boxes with no Docker daemon whose browser download is blocked). |
 
 ## Launch
 
@@ -40,7 +41,7 @@ Read-only. Checks the pid is alive, the port serves *this* run's marker (so you 
 .claude/skills/verify-nz-map/scripts/drive.sh <journey>    # mark-level | keyboard | share-link | shared-view | save-image | reset | all
 ```
 
-Runs `scripts/drive.mjs` in headless Chromium at 1280x900. Docker mode runs `docker run --rm --network host --name verify-nz-map-drive-<port>-<pid> ... mcr.microsoft.com/playwright:v1.49.0-noble node drive.mjs <journey>`; the playwright JS package is installed with the host's npm into `$VERIFY_PW_DIR` first. With a local browser: `VERIFY_BROWSER=local drive.sh <journey>`.
+Runs `scripts/drive.mjs` in headless Chromium at 1280x900. Docker mode runs `docker run --rm --network host --name verify-nz-map-drive-<port>-<pid> ... mcr.microsoft.com/playwright:v1.49.0-noble node drive.mjs <journey>`; the playwright JS package is installed with the host's npm into `$VERIFY_PW_DIR` first. With a local browser: `VERIFY_BROWSER=local drive.sh <journey>`. With no Docker daemon and no Playwright download (some cloud sandboxes), any Chromium 131-ish binary works, e.g. from the npm package `@sparticuz/chromium@131` in a scratch dir (`node -e "import('@sparticuz/chromium').then(async c=>console.log(await c.default.executablePath()))"` prints `/tmp/chromium`), then `VERIFY_BROWSER=local VERIFY_CHROMIUM=/tmp/chromium drive.sh <journey>`.
 
 Handles used (all from the real UI, no test hooks):
 - Region: `getByRole('button', { name: /^Waikato, / })`. Accessible name is `<short name>, <level label lower-case>`, e.g. `Waikato, visited there`. Short name drops ` City`/` District`.

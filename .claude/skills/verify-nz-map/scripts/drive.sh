@@ -2,7 +2,8 @@
 # Drive one journey in headless Chromium and write evidence.
 # Usage: drive.sh <journey>      journeys: mark-level keyboard share-link shared-view save-image reset all
 # Browser: Docker image $PW_IMAGE by default (boxes with no browser);
-#          VERIFY_BROWSER=local uses a local Playwright install in $PW_DIR (npx playwright install chromium).
+#          VERIFY_BROWSER=local uses a local Playwright install in $PW_DIR (npx playwright install chromium),
+#          or the binary in VERIFY_CHROMIUM when set.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 journey="${1:?usage: drive.sh <journey>}"
@@ -15,7 +16,7 @@ set +e
 # Install the playwright JS package with the host's npm (works behind proxies); Docker only supplies the browser.
 [ -d "$PW_DIR/node_modules/playwright" ] || (cd "$PW_DIR" && npm i -s --no-audit --no-fund "playwright@$PW_VERSION")
 if [ "${VERIFY_BROWSER:-docker}" = local ]; then
-  (cd "$PW_DIR" && npx playwright install chromium >/dev/null)
+  [ -n "${VERIFY_CHROMIUM:-}" ] || (cd "$PW_DIR" && npx playwright install chromium >/dev/null)
   (cd "$PW_DIR" && BASE_URL="$BASE_URL" OUT="$out" node drive.mjs "$journey")
 else
   docker run --rm --name "verify-nz-map-drive-$PORT-$$" --network host \

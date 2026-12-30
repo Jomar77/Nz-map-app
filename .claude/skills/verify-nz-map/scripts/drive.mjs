@@ -199,7 +199,9 @@ const journeys = {
 };
 
 const wanted = process.argv[2] === 'all' ? Object.keys(journeys) : [process.argv[2]];
-const browser = await chromium.launch();
+// VERIFY_CHROMIUM: an existing Chromium binary, for boxes with no Docker and no Playwright browser download.
+const exe = process.env.VERIFY_CHROMIUM;
+const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {});
 let failed = 0;
 for (const name of wanted) {
   if (!journeys[name]) { console.error(`unknown journey ${name}; have: ${Object.keys(journeys).join(' ')} all`); process.exit(2); }
